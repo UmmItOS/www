@@ -1,0 +1,72 @@
+---
+title: Desktop Shell
+description: The Quickshell desktop shell that powers the UmmItOS interface
+---
+
+# Desktop Shell (Quickshell)
+
+As of **v1.0.0-rc1**, UmmItOS ships a custom [Quickshell](https://quickshell.org/) desktop shell written in QML. It replaces the old Waybar, Rofi, Swaync, Wlogout, Swww, Hyprlock and Hyprshot stack with a single integrated shell.
+
+import { Video } from '@/components/video';
+
+<Video
+  mp4="/ummitos-bar.mp4"
+  webm="/ummitos-bar.webm"
+  poster="/ummitos-bar-poster.jpg"
+  caption="The bar folds its tools away, warns when one process keeps the CPU busy, and recolours the whole shell from one accent."
+/>
+
+## Pages
+
+- [Notifications and alerts](/docs/v1.8.0/configuration/notifications): notices and the heavy process warning
+- [Desktop and wallpaper](/docs/v1.8.0/configuration/wallpaper): the `Alt + W` carousel, the wallpaper drawer, and the desktop menu
+- [Displays](/docs/v1.8.0/configuration/displays): two screens with `Super + P`
+- [Lock screen](/docs/v1.8.0/configuration/lock-screen): `Super + L`
+- [Screenshots and recording](/docs/v1.8.0/configuration/screenshots): pictures and video of the screen
+- [Shell tools](/docs/v1.8.0/configuration/tools): lecture pen, QR scanner, and other one-key tools
+- [Privacy](/docs/v1.8.0/Privacy): clipboard history (`Alt + V`) and anti-forensics
+
+## Everything the shell draws
+
+| Part | How to open it |
+|------|----------------|
+| Bar | Always at the top of the screen |
+| App launcher | `Super + Return` |
+| Dashboard | Click the clock on the bar |
+| Session menu | `Super + X` |
+| Volume and brightness OSD | The volume or brightness keys |
+| Wi-Fi, Bluetooth, audio and accent colour flyouts | Click the icon on the bar |
+| Window switcher | `Alt + Tab` |
+| Overview | Push the pointer into the top-left corner |
+| Health check | `Super + H` (see [Staying Updated](/docs/v1.8.0/Updating)) |
+| Settings | Click the gear beside the power button on the bar |
+| Charging ripple | Plug in the charger |
+
+Settings has pages for Wi-Fi, Bar, Screenshots, Record, Privacy, Anti-forensics, Packages, Update, Language, Misc, and About. The Update page checks for updates and pulls the repo (see [Staying Updated](/docs/v1.8.0/Updating)), and the Language page picks English, 廣東話, or 台灣華語.
+
+The shell also shows a short notice when you copy something.
+
+The full shortcut list is in [Keybindings](/docs/v1.8.0/configuration/keybindings).
+
+## Dashboard
+
+The dashboard, from the clock: calendar, now-playing, system gauges, and workspaces.
+
+<Video
+  mp4="/ummitos-dashboard.mp4"
+  webm="/ummitos-dashboard.webm"
+  poster="/ummitos-dashboard-poster.jpg"
+  caption="The dashboard."
+/>
+
+## Keyboard
+
+Flyouts, the desktop menu and the Displays chooser work from the keyboard: Up, Down and Tab move a visible focus bar, Return or Space activates. Escape closes a flyout or the desktop menu.
+
+## Accent colour
+
+You can pick the shell's accent colour from its flyout.
+
+## Languages
+
+The **Language** page in Settings offers English, 廣東話 (written Cantonese), and 台灣華語 (Taiwanese Mandarin). Everything the shell draws is translated: the bar, notifications, lock screen, cheat sheet, QR scanner, weather, and dates. The choice switches live and is saved. For Traditional Chinese, `noto-fonts-cjk` is installed.

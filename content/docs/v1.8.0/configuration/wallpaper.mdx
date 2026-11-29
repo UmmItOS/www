@@ -1,0 +1,55 @@
+---
+title: Desktop and wallpaper
+description: Change the wallpaper, and choose what the desktop shows
+---
+
+# Desktop and wallpaper
+
+import { Video } from '@/components/video';
+
+## Wallpaper
+
+There are two pickers: the `Alt + W` carousel for the keyboard, and the wallpaper drawer for the mouse.
+
+### `Alt + W` carousel
+
+Press `Alt + W`. The arrow keys move through the pictures and preview each one live on the desktop. **Shuffle from here** picks one at random within the folder, and Enter keeps the one you're on.
+
+<Video
+  mp4="/ummitos-wallpaper-carousel.mp4"
+  webm="/ummitos-wallpaper-carousel.webm"
+  poster="/ummitos-wallpaper-carousel-poster.jpg"
+  caption="Alt + W opens the carousel. The arrows preview each wallpaper live, Shuffle from here picks at random within the folder, and Enter keeps the one you're on."
+/>
+
+### Wallpaper drawer
+
+Choose **Wallpaper…** in the desktop right-click menu. A drawer opens on the right edge, with folder chips, named thumbnails, a check badge on the current picture, and a Shuffle button per folder. The desktop stays in view so you can preview a picture by hovering it.
+
+<Video
+  mp4="/ummitos-wallpaper-drawer.mp4"
+  webm="/ummitos-wallpaper-drawer.webm"
+  poster="/ummitos-wallpaper-drawer-poster.jpg"
+  caption="The wallpaper drawer: pick a folder, hover a picture to preview it on the desktop, click to set it, or shuffle."
+/>
+
+Pick the folder that random wallpapers are drawn from: right-click the bar's wallpaper button, or use **Shuffle from here** inside a folder in the carousel. A small dot on the button means the shuffle is limited to one folder.
+
+## Desktop menu
+
+Right-click the empty desktop for Displays…, Wallpaper…, Settings, and switches for the weather card, now playing, the DeepSeek balance card, the "Activate Linux" joke, and the FPS counter. The weather and now-playing cards sit on the desktop; the FPS counter is off by default.
+
+<Video
+  mp4="/ummitos-desktop-menu.mp4"
+  webm="/ummitos-desktop-menu.webm"
+  poster="/ummitos-desktop-menu-poster.jpg"
+  caption="Right-click the empty desktop for Displays, Wallpaper and Settings, and switches for what the desktop shows."
+/>
+
+## DeepSeek balance card
+
+This desktop card shows what is left on your DeepSeek account. It is off by default. Turn it on from the desktop menu or the **Misc** page in Settings. On the **Misc** page:
+
+- **DeepSeek API key**: paste your key and press Enter. It is saved in `~/.config/ummitos/deepseek.key`, which only your user can read. **Remove the key** deletes the file.
+- **Read the balance every**: 15 s, 30 s, 1 min (the default), 5 min, or 10 min. The card reads the balance only while it is switched on. The choice is saved as `deepseeksec=` (in seconds) in `~/.config/ummitos/desktop.conf`, and a value under 10 is ignored.
+- **Balance currency**: CNY or USD. Nothing is converted, so an account that holds only USD shows USD.

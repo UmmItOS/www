@@ -11,6 +11,8 @@ cp -r '(latest)' "$v"
 rm -f "$v/Changelog.mdx"
 find "$v" -name '*.mdx' -exec sed -i -E "s#(\]\(|href=[\"'])/docs(/|[\"')\#])#\1/docs/$v\2#g; s#/docs/$v/Changelog#/docs/Changelog#g" {} +
 
+sed -i -E "s#^- \*\*Latest Release\*\*: .*#- **This version**: [**$v**](https://github.com/UmmItOS/UmmItOS/releases/tag/$v). For the newest docs, see the [latest version](/docs). Every version is in the [Changelog](/docs/Changelog).#" "$v/Overview.mdx"
+
 node -e '
 const fs = require("fs"), v = process.argv[1];
 const m = JSON.parse(fs.readFileSync(`${v}/meta.json`));
