@@ -49,7 +49,7 @@ Press `Super + H` to run a health check (`doctor.sh`). It reports, without chang
 - `~/script` and `shortcuts.lua` match the repo,
 - packages, the input method, dotfiles, autostart, and services are in order.
 
-The only repair it makes is `doctor.sh --fix scripts`, which copies the repo's scripts to `~/script`. It also runs once quietly at shell start and sends a notice only on a failure.
+The only repair it makes is `doctor.sh --fix scripts`, which copies the repo's scripts to `~/script`. When those scripts differ, the panel shows an **Update ~/script** button that does the same. It also runs once quietly at shell start and sends a notice only on a failure.
 
 <Callout type="info">Run the health check first after a `git pull` on another machine, to catch anything the pull left out of step.</Callout>
 
@@ -63,7 +63,7 @@ install -Dm755 -t ~/script/misc script/misc/restart-shell.sh script/misc/img-con
 
 An install made before v1.6.0 also needs two small changes:
 
-- Copy the scripts again with `doctor.sh --fix scripts` (or press `Super + H`).
+- Copy the scripts again with `doctor.sh --fix scripts` (or press `Super + H`, then click **Update ~/script** if it appears).
 - In `~/.config/hypr/hypridle.conf`, set the lock command, then restart hypridle. This sends idle and sleep locks through `lock.sh`, which starts the shell first if it is not running:
 
 ```ini

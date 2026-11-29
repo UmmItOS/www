@@ -37,3 +37,11 @@ Each confirms with a shell notice ("Clipboard cleared") and a sound. Settings ar
 ## What it does and doesn't
 
 This reduces what is left behind; it is not a guarantee against a forensic examiner. Wayland does not tell the shell which app copied, so there are no per-app exclusions beyond the sensitive-state check. `cliphist` keeps a plain database, and deleting entries is not a secure overwrite: SSDs, copy-on-write filesystems, and backups can retain data.
+
+## Webcam
+
+After the second wrong password on the lock screen, the webcam records a clip of up to 30 seconds. Clips stay on this computer in `~/.local/state/ummitos/intruders/`, a folder only your user can open. If `XDG_STATE_HOME` is set, they are in `ummitos/intruders/` there instead. To delete them, tick **Intruder photos** on the **Anti-forensics** page in Settings. Despite its name, it covers these video clips.
+
+## Microphone level
+
+**Show the microphone level**, on the **Bar** page in Settings, is on by default. It keeps the microphone open so the bar can draw its level. When it is off, the bar draws the level only while an app records.

@@ -49,7 +49,7 @@ Everything below is drawn by the Quickshell shell:
 
 ## Keyboard
 
-Flyouts, the desktop menu and the Displays chooser work from the keyboard: Up, Down and Tab move a visible focus bar, Return or Space activates. Escape closes a flyout or the desktop menu.
+Flyouts and the desktop menu work from the keyboard: Up, Down and Tab move a visible focus bar, Return or Space activates, and Escape closes. In the Displays chooser, Left and Right move between the cards, Return applies, and Escape closes.
 
 <Callout type="info">Newer than **v1.4.2** and not yet in a release (on the `master` branch): the desktop right-click menu, the Displays chooser (`Super + P`), the Wallpaper… drawer, the lock-screen music spectrum, and keyboard control of flyouts.</Callout>
 
@@ -86,7 +86,7 @@ The dashboard, from the clock: calendar, now-playing, system gauges, and workspa
   caption="The dashboard."
 />
 
-The lock screen shows the weather card at the top left. While something plays, the now-playing card sits at the foot of the screen with its controls, and a music spectrum, coloured from the accent, plays behind the clock (hidden when reduce motion is on). A wrong password twice raises an intruder warning.
+The lock screen shows the weather card at the top left. While something plays, the now-playing card sits at the foot of the screen with its controls, and a music spectrum, coloured from the accent, plays behind the clock (hidden when reduce motion is on). A wrong password twice raises an intruder warning and records a webcam clip (see [Privacy](/docs/v1.5.0/Privacy#webcam)).
 
 <Video
   mp4="/ummitos-lock.mp4"
@@ -116,3 +116,31 @@ The QR scanner (`Super + Shift + Q`): it freezes the screen, finds a code, and e
 ## Keybindings
 
 See [Keybindings](/docs/v1.5.0/configuration/keybindings) for the full shortcut reference.
+
+## Lecture pen keys
+
+In the pen:
+
+| Key | Action |
+|-----|--------|
+| `P` / `H` | Pen / highlighter |
+| `1` to `5` | Pick a colour |
+| `+` / `-` / `0` | Zoom in / out / reset |
+| `Ctrl + Z` | Undo |
+| `Ctrl + C` | Copy |
+| `C` | Clear the drawing |
+| `Escape` | Close |
+
+## Battery usage
+
+Press `Super + B` to see battery use **Since unplug**, **Today**, over **7 days**, or for **All** of the log. It lists apps, some marked "estimated". The **Why** section shows brightness, battery used while asleep, average draw, Wi-Fi, Bluetooth, CPU and the power profile. The shell logs one sample a minute, plugged in or not.
+
+<Callout type="warn">With sqlite 3.54, this version says "No battery use yet" however much was logged. **v1.9.0** fixes it.</Callout>
+
+## Picture converter
+
+Press `Super + I`, drop pictures in, and pick PNG, JPG, WebP, AVIF, GIF, BMP, TIFF or ICO. Each new picture is saved beside the original under a free name. Pictures from the web, or from a folder you can't write to, are saved in Downloads. Only GIF and WebP keep an animation; other formats use its first frame. JPG turns transparency white, and ICO pictures are at most 256 pixels a side.
+
+## SAO menu
+
+Press `Super + M` for Profile, Party, Items, Message, Skills, Option and Logout. Click a skill to copy its command. Logout asks before it logs you out.

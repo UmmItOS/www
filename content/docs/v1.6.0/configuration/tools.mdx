@@ -18,9 +18,21 @@ Press `Super + D` to draw and highlight over a frozen screen.
   caption="The lecture pen."
 />
 
+In the pen:
+
+| Key | Action |
+|-----|--------|
+| `P` / `H` | Pen / highlighter |
+| `1` to `5` | Pick a colour |
+| `+` / `-` / `0` | Zoom in / out / reset |
+| `Ctrl + Z` | Undo |
+| `Ctrl + C` | Copy |
+| `C` | Clear the drawing |
+| `Escape` | Close |
+
 ## QR scanner
 
-Press `Super + Shift + Q`. The scanner freezes the screen and finds a code. A link opens in the browser, a Wi-Fi code joins the network, and plain text is copied.
+Press `Super + Shift + Q`. The scanner freezes the screen and finds a code. It shows what the code contains before you act on it. Press Enter to open a link, join a Wi-Fi network, or copy plain text. Tab moves to the next code, and Escape closes the scanner.
 
 <Video
   mp4="/ummitos-qr.mp4"
@@ -29,9 +41,20 @@ Press `Super + Shift + Q`. The scanner freezes the screen and finds a code. A li
   caption="The QR scanner."
 />
 
-## Other tools
+## Battery usage
 
-- **SAO menu**: `Super + M`
-- **Keybind cheat sheet**: `Super + /`
-- **Battery usage**: `Super + B`
-- **Picture converter**: `Super + I`
+Press `Super + B` to see battery use **Since unplug**, **Today**, over **7 days**, or for **All** of the log. It lists apps, some marked "estimated". The **Why** section shows brightness, battery used while asleep, average draw, Wi-Fi, Bluetooth, CPU and the power profile. The shell logs one sample a minute, plugged in or not.
+
+<Callout type="warn">With sqlite 3.54, this version says "No battery use yet" however much was logged. **v1.9.0** fixes it.</Callout>
+
+## Picture converter
+
+Press `Super + I`, drop pictures in, and pick PNG, JPG, WebP, AVIF, GIF, BMP, TIFF or ICO. Each new picture is saved beside the original under a free name. Pictures from the web, or from a folder you can't write to, are saved in Downloads. Only GIF and WebP keep an animation; other formats use its first frame. JPG turns transparency white, and ICO pictures are at most 256 pixels a side.
+
+## SAO menu
+
+Press `Super + M` for Profile, Party, Items, Message, Skills, Option and Logout. Click a skill to copy its command. Logout asks before it logs you out.
+
+## Keybind cheat sheet
+
+Press `Super + /` to see the shortcuts.

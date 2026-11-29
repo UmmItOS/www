@@ -29,7 +29,7 @@ The login screen (`greetd`) keeps its cache in `/var/cache/ummitos-greeter`, own
 
 - A correct password typed just before a lock (during the 500 ms unlock animation, or in the lock preview) can no longer open the next lock, and a lock request during a preview capture is no longer dropped.
 - Idle and sleep lock through `lock.sh`, which starts the shell if it is not running, so the desktop is not left open when the shell is down.
-- On the second wrong password the lock plays a siren. It unmutes and keeps the volume at 60% or more while it plays.
+- On the second wrong password the lock records a webcam clip (see [Privacy](/docs/v1.9.0/Privacy#webcam)) and plays a siren. It unmutes and keeps the volume at 60% or more while it plays.
 
 ## Bluetooth pairing
 
