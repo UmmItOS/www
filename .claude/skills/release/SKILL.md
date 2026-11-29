@@ -32,7 +32,7 @@ Below, `vX.Y.Z` is the new website version, and `vPREV` is the latest one: `gh r
      3. Set both places in the table above to that release, and commit before you take the next one.
    - Grep `content/docs` for each new feature, keybind and package. Document what is missing, or list it in the note as not covered yet.
    - Fix the known site defects (see `verify-ummitos-docs/features/README.md`), or list them in the note.
-   - `node .claude/skills/verify-docs-links/check-links.mjs` prints `PASS`, and `bun run build` passes. To check the running site, use `verify-ummitos-docs`.
+   - `node .claude/skills/verify-docs-links/check-links.mjs` prints `PASS`, `bun run build` passes, and `verify-ummitos-docs/scripts/seo-check.mjs` prints `SEO: OK` (new pages need a description of 50 to 160 characters). To check the running site, use `verify-ummitos-docs`.
    - Commit with Conventional Commits messages, such as `docs: cover UmmItOS vA.B.C` (GPG-signed through `commit.gpgsign`).
 
    **If the branch has no commits** (`git log --oneline origin/master..HEAD` prints nothing), there is no pull request. Run `git rev-parse origin/master`, keep the result as `<oid>`, and skip step 4. Never make an empty commit.

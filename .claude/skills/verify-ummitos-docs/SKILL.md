@@ -22,6 +22,7 @@ $S/drive.mjs <label> 'goto|/docs' ...         # drive it like a user (see Drive)
 $S/capture.sh /docs/Changelog changelog-static   # static DOM + screenshot of one page
 $S/expect.sh <file.dom.html> 'text' '~regex'  # assertions over a captured DOM
 $S/media-check.sh                             # every image/video the pages reference is served
+$S/seo-check.mjs                               # titles, descriptions, canonical links and og images of every page
 $S/cleanup.sh                                 # stop what you started; evidence is kept
 ```
 
@@ -107,4 +108,4 @@ Proof standards:
 
 ## Feature map
 
-[`features/README.md`](features/README.md) is the maintained source for what to verify and how: Changelog, docs navigation, homepage, embedded media, and search. Keep the map honest as the app changes with `/maintain-verification-skill`.
+[`features/README.md`](features/README.md) is the maintained source for what to verify and how: Changelog, docs navigation, homepage, embedded media, search, and SEO and link previews. Keep the map honest as the app changes with `/maintain-verification-skill`.
