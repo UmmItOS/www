@@ -14,6 +14,7 @@ Text that comes from outside (Wi-Fi names, Bluetooth names, page titles, track n
 ## Notifications
 
 - Notification bodies keep only bold, italic, underline, line breaks, and real links; anything else is stripped.
+- A link that could hide which site it opens, such as `https:///bank.example@evil.example/`, is shown as plain text (since v1.9.0).
 - Bodies are cut at 4000 characters, and at most 6 toasts show at once.
 
 ## Login screen

@@ -15,7 +15,7 @@ qs log -c ummitos                   # the running shell's log: reloads, warnings
 
 Every shell keybinding is an IPC call, so `ipc call` works for anything the shortcuts open. For example, `qs -c ummitos ipc call cheatsheet toggle` opens the cheat sheet.
 
-<Callout type="warn">Never start a second `qs -c ummitos` while one is running, not even as a quick syntax check. When it exits, it takes the running instance down with it.</Callout>
+<Callout type="warn">Never start a second `qs -c ummitos` while one is running, not even as a quick syntax check. When it exits, it takes the running instance down with it. To restart the shell, run `~/script/misc/restart-shell.sh` (see [Staying Updated](/docs/Updating#1-quickshell-the-desktop-shell)).</Callout>
 
 ## Check the scripts
 
@@ -26,5 +26,7 @@ shellcheck install-menu.sh post-install.sh setup.sh install/*.sh lib/*.sh script
 There is no test suite and no CI. A change is checked by running `shellcheck` and the shell, then reading the shell's log.
 
 ## Contributing
+
+Every change goes on a branch and lands through a pull request. Nothing is committed or pushed to `master` directly.
 
 `CLAUDE.md` in the repository explains how the installer and the shell fit together. `DOCS/CHECKLIST.md` lists what every change must pass, and `DOCS/CONTRIBUTING.md` has the contributing guidelines.

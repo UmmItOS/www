@@ -55,7 +55,13 @@ The only repair it makes is `doctor.sh --fix scripts`, which copies the repo's s
 
 ## Moving an existing install to a new release
 
-An install made before v1.6.0 needs two small changes:
+`~/script` is a separate copy, so `git pull` does not update it. To get the restart script (v1.9.0) and the picture converter and screen recording fixes (v1.9.1), update the repository, then run this from its folder:
+
+```shell
+install -Dm755 -t ~/script/misc script/misc/restart-shell.sh script/misc/img-convert.sh script/misc/screen-record.sh
+```
+
+An install made before v1.6.0 also needs two small changes:
 
 - Copy the scripts again with `doctor.sh --fix scripts` (or press `Super + H`).
 - In `~/.config/hypr/hypridle.conf`, set the lock command, then restart hypridle. This sends idle and sleep locks through `lock.sh`, which starts the shell first if it is not running:
@@ -96,8 +102,12 @@ ln -sfn ~/UmmItOS/configs/quickshell ~/.config/quickshell/ummitos
 Restart the shell once (it starts automatically at login afterwards):
 
 ```shell
-qs kill -c ummitos && qs -c ummitos -d
+~/script/misc/restart-shell.sh
 ```
+
+The script stops the running shell, waits until it is gone, then starts one and waits until it answers. It never leaves two shells running, and it refuses while the screen is locked. If you don't have it yet, see [Moving an existing install to a new release](/docs/Updating#moving-an-existing-install-to-a-new-release).
+
+<Callout type="warn">Never start a second `qs -c ummitos` while one is running. It takes the first one down.</Callout>
 
 Update later:
 
