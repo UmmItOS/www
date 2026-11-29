@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Every local image/video referenced by any page must be served: HTTP 200,
 # non-empty, and the right content type. Reads server-rendered HTML, so no
-# browser is needed. Pages come from the links in the /docs sidebar.
+# browser is needed. Pages come from the links in the /docs sidebar and in each frozen version's sidebar.
 # Usage: media-check.sh        (exit 1 if any asset is missing, empty or mistyped)
 # Output is also saved to .verify/evidence/<run-id>/media-check.txt.
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
@@ -11,7 +11,17 @@ base=${VERIFY_BASE:-"http://127.0.0.1:$(cat .verify/run/port)"}   # VERIFY_BASE 
 out=".verify/evidence/$(cat .verify/run/run-id)/media-check.txt"
 mkdir -p "$(dirname "$out")"
 
-pages=$({ echo /; echo /docs; curl -s --max-time 10 "$base/docs" | grep -oE 'href="/docs[^"#?]*"' | sed -E 's/^href="//; s/"$//'; } | sort -u)
+# Each frozen docs version (vX.Y.Z in content/docs/meta.json) has its own sidebar and its own copies of the pages.
+versions=$(grep -oE '"v[0-9][^"]*"' content/docs/meta.json | tr -d '"')
+pages=$({
+  echo /
+  echo /docs
+  curl -s --max-time 10 "$base/docs" | grep -oE 'href="/docs[^"#?]*"' | sed -E 's/^href="//; s/"$//'
+  for v in $versions; do
+    echo "/docs/$v"
+    curl -s --max-time 10 "$base/docs/$v" | grep -oE "href=\"/docs/$v[^\"#?]*\"" | sed -E 's/^href="//; s/"$//'
+  done
+} | sort -u)
 
 {
   fail=0

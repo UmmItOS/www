@@ -22,7 +22,8 @@ for (const f of walk(DOCS).filter((f) => f.endsWith('.mdx'))) {
 }
 
 const errors = [];
-const anchors = (f) => new Set([...readFileSync(f, 'utf8').matchAll(/^#{1,6}\s+(.+?)\s*$/gm)]
+// Fenced code is not prose: its `# comment` lines are not headings.
+const anchors = (f) => new Set([...readFileSync(f, 'utf8').replace(/^(```|~~~)[\s\S]*?^\1/gm, '').matchAll(/^#{1,6}\s+(.+?)\s*$/gm)]
   .map((m) => ghSlug(m[1].replace(/[`*_]/g, ''))));
 
 const sources = [...walk(DOCS).filter((f) => f.endsWith('.mdx')), ...walk('src').filter((f) => /\.tsx?$/.test(f))];

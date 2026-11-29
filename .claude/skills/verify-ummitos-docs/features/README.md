@@ -33,21 +33,21 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 
 ## Features
 
-- [Changelog](./changelog.md) covers the release timeline, the Latest badge, release links, expanding full notes, and the fallback.
-- [Docs navigation](./docs-navigation.md) covers the sidebar groups, the active page, previous and next links, the edit link, and the last-updated line.
-- [Homepage](./homepage.md) covers the hero and version badge, the build time, the install command, the lazy video, and the path into the docs.
-- [Embedded media](./embedded-media.md) covers clips and stills on feature pages, with a whole-site asset check.
-- [Search](./search.md) covers opening search by button and by `/`, matching, opening a result, the empty state, and closing.
+- [Changelog](./changelog.md) covers the release timeline, the Latest and Pre-release badges, release links, expanding full notes, reaching the page from a frozen version, and the fallback.
+- [Docs navigation](./docs-navigation.md) covers the sidebar groups, the version dropdown, the active page, previous and next links, the edit link, and the last-updated line.
+- [Homepage](./homepage.md) covers the hero and version badge, the build time, the install command, the lazy video, and the links into the docs.
+- [Embedded media](./embedded-media.md) covers clips and stills on feature pages, the Overview player and repository card, and an asset check over the latest docs and every frozen version.
+- [Search](./search.md) covers opening search by button and by `/` (not Ctrl+K), matching, opening a result, the empty state, and closing.
 
-## Proof status when this map was created (build `bae0d23`, 2026-11-18 UTC)
+## Proof status (build `b5d5777`, 2026-11-29 UTC; created at `bae0d23`)
 
 | Feature | Journeys run | Result |
 |---|---|---|
-| Changelog | `changelog` | pass |
-| Docs navigation | `nav-installation` | pass |
-| Homepage | `home-hero` | pass |
-| Embedded media | `media-desktop-shell`, `media-still`, `media-check.sh` | pass |
-| Search | `search-hotkey` | pass |
-| Search | `search-match`, `search-open-result`, `search-empty` | pass |
+| Changelog | `changelog`, `changelog-from-frozen`, frozen `/Changelog` is a 404 | pass |
+| Docs navigation | `nav-installation`, `nav-versions`, `nav-version-missing` | pass |
+| Homepage | `home-hero`, `home-static` (link counts, build time format) | pass |
+| Embedded media | `media-desktop-shell`, `media-still`, `media-scroll`, `media-overview`, `media-frozen`, `media-check.sh` | pass |
+| Search | `search-hotkey` (with a wait after Escape), `search-keys` (Ctrl+K) | pass |
+| Search | `search-match`, `search-open2` (Enter), `search-empty` | pass |
 
-Not driven: the Changelog fallback (needs an offline build). It is marked in its feature file.
+Not driven: the Changelog fallback (needs an offline build), the table of contents, the player's touch overlay (`DRIVE_TOUCH=1`), the search arrow-key selection, and the cap on search results. Read from the source but not run, so not recorded as fact: how many rows a query can return.

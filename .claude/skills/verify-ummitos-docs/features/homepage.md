@@ -10,6 +10,7 @@ The homepage introduces UmmItOS: a hero with the current release version and "Si
 - `home-install` shows the one-command install using the `HEAD/setup.sh` URL.
 - `home-video` shows a poster with a play button, and loads the YouTube player only after a click.
 - `home-docs-cta` opens the docs from the `Read Documentation` button.
+- `home-links` links to the docs from the quick-link cards (`/docs/Installation`, `/docs/configuration`, `/docs/configuration/keybindings`, `/docs/Packages`), the install section, and a closing pair (`Install UmmItOS`, `Browse Docs`). The footer links to `https://docs.ummit.dev` as an absolute URL.
 
 ## How to get to it (user POV)
 
@@ -30,6 +31,7 @@ Preconditions:
 - **Read the install command.** Run `assert-text|main|UmmItOS/HEAD/setup.sh`. The one-command install uses the `HEAD` URL.
 - **Check the video before play.** Run `assert-count|button[aria-label^="Play"]|==|1` and `assert-count|iframe[src^="https://www.youtube.com/embed/"]|==|0`. A play button is shown and no player is loaded yet.
 - **Play the video.** Run `click|button[aria-label^="Play"]`, `waitfor|iframe[src^="https://www.youtube.com/embed/"]|5000`, then `shot|video-loaded`. The player iframe replaces the poster.
+- **Read the links.** Run `$S/capture.sh / home-static --no-shot`: the DOM has `href="/docs"` twice (`Read Documentation`, `Browse Docs`), `/docs/Installation` three times, and one each of `/docs/configuration`, `/docs/configuration/keybindings`, `/docs/Packages` and `https://docs.ummit.dev`.
 - **Enter the docs.** Run `goto|/`, `click-text|a[href="/docs"]|Read Documentation`, `assert-url|/docs`, `waitfor|#nd-sidebar|8000`, then `shot|after-cta`. The reader lands in the docs shell.
 
 The whole journey, as it was run:
@@ -62,7 +64,8 @@ Format of the timestamp, which the DOM splits with a comment node: `$S/capture.s
 
 - Two links point at `/docs`. `click|a[href="/docs"]` takes the first in the page, so use `click-text` with `Read Documentation` for the hero button.
 - The version also appears in the terminal preview (`UmmItOS v…`). `span.text-green-400` targets the hero badge only.
-- The version is the latest release **at build time**. If a release was published after the build, the badge and the `gh api` read differ until a rebuild (`launch.sh --rebuild`). Treat a mismatch as stale-build first, not as a bug.
-- `Last built` is the time of the isolated build, so it is not production's time. The DOM text is `Last built <!-- -->2026-…`, with a comment node, so assert `Last built` and the timestamp separately.
+- The version is fetched with an hourly revalidation (`src/lib/version.ts`), so a production page can lag the latest release by up to an hour and then refresh without a rebuild. In this isolated build it stays at what the build fetched until `launch.sh --rebuild`. A mismatch is stale data first, not a bug.
+- When the GitHub request fails or is rate limited, the badge silently shows the fallback `v0.7.0`, not an older tag. A `v0.7.0` badge means the version lookup failed.
+- `Last built` is the time of the isolated build, fixed when the build starts (`next.config.mjs`), so hourly revalidation does not change it and it is not production's time. The two spans sit in the first `div` of the inner `main` (`main > div:first-child` resolves there). The DOM text is `Last built <!-- -->2026-…`, with a comment node, so assert `Last built` and the timestamp separately.
 - The video thumbnail comes from `img.youtube.com`. Offline, the poster is empty but the play button and iframe logic still work.
 - The page shows a Next.js dev badge only in development; this skill runs the production build.

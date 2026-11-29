@@ -18,7 +18,7 @@ description: Exhaustively check that every internal /docs link, #anchor and side
 | P3 | Every `.mdx` is reachable from `content/docs/meta.json` through nested `meta.json` files. | Page exists but has no sidebar entry. |
 | P4 | Every `meta.json` entry names an existing `.mdx` or folder (`---X---` separators skipped). | Sidebar entry is silently missing. |
 
-Each was seen failing on a scratch break (dead link, bad anchor, orphan page, page dropped from `meta.json`, dangling entry), then the tree was restored.
+Each was seen failing on a scratch break (dead link, bad anchor, orphan page, page dropped from `meta.json`, dangling entry, and a link to a `#` comment line inside a code block of another page), then the tree was restored.
 
 ## Reading a result
 
@@ -31,6 +31,6 @@ Each was seen failing on a scratch break (dead link, bad anchor, orphan page, pa
 Covers: `content/docs/**/*.mdx`, every `meta.json` under `content/docs/`, and `href`/`url` strings under `src/` (today `src/app/(home)/page.tsx`).
 Does not cover: external URLs, media files (use `verify-ummitos-docs`'s `media-check.sh`), rendered pages, search.
 
-**Sync commit:** `00e2e2b` (script confirmed against the tree at this commit). If `git diff 00e2e2b --stat -- content/docs src` shows changes, run the check; once it passes and you've confirmed the script still describes the code (link syntaxes, `meta.json` shape), move this commit to the new `HEAD`.
+**Sync commit:** `b5d5777` (script confirmed against the tree at this commit: 134 pages, all five breaks fail as expected). If `git diff b5d5777 --stat -- content/docs src` shows changes, run the check; once it passes and you've confirmed the script still describes the code (link syntaxes, `meta.json` shape), move this commit to the new `HEAD`.
 
 Related known defect, not covered here: `/api/search` serves `[]` (see `verify-ummitos-docs/features/search.md`).

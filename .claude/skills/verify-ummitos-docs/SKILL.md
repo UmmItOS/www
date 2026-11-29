@@ -96,6 +96,8 @@ Proof standards:
 ## Gotchas that apply everywhere
 
 - **Never rebuild into `.next` while a server is serving from it.** The running server then answers 404 for every `/docs/*` page. This skill avoids it by using `.verify/next`; if you build by hand, restart the server afterwards.
+- **A reverted file still makes the build look stale.** Editing a source file and restoring it with `git checkout` (for example while proving a check catches a break) leaves a newer timestamp, so `doctor.sh` reports `STALE build`. The content is the same, but relaunch with `launch.sh --rebuild` before driving.
+- **`drive.mjs press` takes only `/`, `Escape`, `Enter` or one character.** For a chord such as Ctrl+K dispatch the event with `assert-js`. Dialogs fade out, so `sleep|1000` after `Escape` before asserting they are gone.
 - **Do not free a port with `fuser -k` or `pkill next`.** It kills other people's servers. Use `cleanup.sh`.
 - **Content moves daily.** Release versions, dates and counts change. Assert patterns (`~v[0-9]+\.[0-9]+\.[0-9]+`), never a literal version.
 - **Network dependencies.** Build time: GitHub Releases API (Changelog). Browser runtime: `api.github.com` (repo card on the Overview page), `api.iconify.design` (every icon), `youtube.com` and `img.youtube.com`. Offline, icons render blank and the Changelog shows its fallback; report that as an unmet precondition. The unauthenticated GitHub limit is 60 requests an hour, and `doctor.sh` shows what is left.
