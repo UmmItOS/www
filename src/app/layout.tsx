@@ -2,7 +2,9 @@ import '@/app/global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { Icon } from '@iconify/react';
 
 const inter = Inter({
@@ -34,6 +36,15 @@ const ebGaramond = localFont({
   ],
   variable: '--font-eb-garamond',
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HOME_DESCRIPTION,
+  applicationName: 'UmmItOS',
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
+};
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

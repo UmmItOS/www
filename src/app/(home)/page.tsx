@@ -1,8 +1,24 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { YouTubePlayer } from '@/components/youtube-player';
 import { getVersion } from '@/lib/version';
+import { HOME_DESCRIPTION, HOME_OG, HOME_TITLE, OG_COMMON } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    ...OG_COMMON,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: '/',
+    images: [{ url: HOME_OG, width: 1200, height: 630, alt: 'UmmItOS: an Arch Linux and Hyprland desktop' }],
+  },
+  twitter: { title: HOME_TITLE, description: HOME_DESCRIPTION, images: [HOME_OG] },
+};
 
 async function VersionText() {
   const version = await getVersion();

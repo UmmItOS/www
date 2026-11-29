@@ -11,6 +11,7 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/mdx-components';
 import { getLastModified } from '@/lib/last-modified';
 import { Icon } from '@iconify/react';
+import { OG_COMMON, OG_SIZE, SITE_NAME, latestEquivalent, ogImageFor, searchTitle } from '@/lib/seo';
 
 export default async function Page(props: {
   params: Promise<{ slug?: string[] }>;
@@ -73,8 +74,25 @@ export async function generateMetadata(props: {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  const title = searchTitle(page);
+  const description = page.data.description;
+  // A frozen page repeats the latest page, so the latest one is the page search engines should rank.
+  const canonical = (latestEquivalent(page.slugs) ?? page).url;
+  const image = ogImageFor(page);
+  const shared = `${title} | ${SITE_NAME}`;
+
   return {
-    title: page.data.title,
-    description: page.data.description,
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      ...OG_COMMON,
+      type: 'article',
+      title: shared,
+      description,
+      url: canonical,
+      images: [{ url: image, ...OG_SIZE, alt: `${title}: UmmItOS docs` }],
+    },
+    twitter: { title: shared, description, images: [image] },
   };
 }
