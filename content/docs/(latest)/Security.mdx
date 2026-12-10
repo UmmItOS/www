@@ -17,6 +17,10 @@ Text that comes from outside (Wi-Fi names, Bluetooth names, page titles, track n
 - A link that could hide which site it opens, such as `https:///bank.example@evil.example/`, is shown as plain text (since v1.9.0).
 - Bodies are cut at 4000 characters, and at most 6 toasts show at once.
 
+## Screen sharing
+
+A screen share no longer asks you to confirm again each time, because the portal keeps its permission. If you prefer the prompt, remove `allow_token_by_default = true` from `~/.config/hypr/xdph.conf`. See [Meetings and windows](/docs/configuration/meetings).
+
 ## Login screen
 
 The login screen (`greetd`) keeps its cache in `/var/cache/ummitos-greeter`, owned by the greeter user, rather than in `/tmp`.
@@ -30,6 +34,14 @@ The login screen (`greetd`) keeps its cache in `/var/cache/ummitos-greeter`, own
 - A correct password typed just before a lock (during the 500 ms unlock animation, or in the lock preview) can no longer open the next lock, and a lock request during a preview capture is no longer dropped.
 - Idle and sleep lock through `lock.sh`, which starts the shell if it is not running, so the desktop is not left open when the shell is down.
 - On the second wrong password the lock records a webcam clip (see [Privacy](/docs/Privacy#webcam)) and plays a siren. It unmutes and keeps the volume at 60% or more while it plays.
+
+## Updater (AUR)
+
+- AUR packages are built from source by their maintainers, so they carry a supply-chain risk. The updater asks you to open the package list with `p` before Enter runs AUR upgrades, and it shows a warning there.
+
+## Agent keys
+
+The keys for Claude Code on another provider are readable by your user only, and a saved key is never shown again. The scripts read the setup file as data and never run it. A real `ANTHROPIC_API_KEY` in your shell is not passed to the other service. See [Agent](/docs/configuration/agent).
 
 ## Bluetooth pairing
 

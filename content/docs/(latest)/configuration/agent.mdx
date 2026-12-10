@@ -1,0 +1,48 @@
+---
+title: Agent
+description: "Run Claude Code on DeepSeek or GLM from Settings → Agent, without keys in your shell config."
+---
+
+**Settings → Agent** sets up Claude Code to run on another provider: DeepSeek, or GLM from Z.ai. Each provider has its own key and settings, so a key only ever goes to its own service.
+
+Once it is set up, start the provider with a command:
+
+```shell
+claude-ds     # Claude Code on DeepSeek
+claude-glm    # Claude Code on GLM (Z.ai)
+```
+
+The arguments go to `claude`, so `claude-ds --resume` works as it does for `claude`.
+
+## Settings
+
+On each provider's page, fill in:
+
+- **Provider**: DeepSeek or GLM.
+- **API key**: paste it and press Enter. A saved key is never shown again. Paste a new one to replace it.
+- **API address**: it must start with `https://`. The key is sent only to this address.
+- **Model** and **Small model**: picked from a list. The small model is used for the Haiku model and for subagents.
+- **Effort** and **Compact window**: how hard Claude Code thinks, and when it compacts the conversation.
+
+Each provider keeps its own file: `~/.config/ummitos/claude-ds.conf` and `~/.config/ummitos/claude-glm.conf`. Only your user can read them.
+
+## Set-up on a new install
+
+New installs add the two commands to `~/.zshrc`. Nothing else is needed.
+
+## Existing installs
+
+1. Update the repository, then press `Super + H` and choose **Update ~/script**.
+2. Add these lines to `~/.zshrc`:
+
+   ```sh
+   claude-ds() { ~/script/misc/claude-ds.sh "$@"; }
+   claude-glm() { ~/script/misc/claude-glm.sh "$@"; }
+   ```
+
+3. If a key is written in `~/.zshrc`, paste it into **Settings → Agent** and remove it from the file.
+4. If the Agent page does not appear after updating, restart the shell (see [Staying Updated](/docs/Updating)).
+
+## Notes
+
+- The scripts set only the variables they know. A real `ANTHROPIC_API_KEY` in your shell is removed before Claude Code starts, so it never reaches the other service.

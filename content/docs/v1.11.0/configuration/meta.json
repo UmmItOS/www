@@ -1,0 +1,17 @@
+{
+  "title": "Configuration",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "quickshell",
+    "notifications",
+    "wallpaper",
+    "displays",
+    "lock-screen",
+    "tools",
+    "agent",
+    "screenshots",
+    "fastfetch",
+    "keybindings"
+  ]
+}

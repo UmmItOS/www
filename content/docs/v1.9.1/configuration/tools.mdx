@@ -1,0 +1,58 @@
+---
+title: Shell tools
+description: "UmmItOS shell tools: the lecture pen that draws on a frozen screen, the QR scanner, battery usage, the picture converter and the SAO menu."
+---
+
+# Shell tools
+
+import { Video } from '@/components/video';
+
+## Lecture pen
+
+Press `Super + D` to draw and highlight over a frozen screen.
+
+<Video
+  mp4="/ummitos-pen.mp4"
+  webm="/ummitos-pen.webm"
+  poster="/ummitos-pen-poster.jpg"
+  caption="The lecture pen."
+/>
+
+In the pen:
+
+| Key | Action |
+|-----|--------|
+| `P` / `H` | Pen / highlighter |
+| `1` to `5` | Pick a colour |
+| `+` / `-` / `0` | Zoom in / out / reset |
+| `Ctrl + Z` | Undo |
+| `Ctrl + C` | Copy |
+| `C` | Clear the drawing |
+| `Escape` | Close |
+
+## QR scanner
+
+Press `Super + Shift + Q`. The scanner freezes the screen and finds a code. It shows what the code contains before you act on it. Press Enter to open a link, join a Wi-Fi network, or copy plain text. Tab moves to the next code, and Escape closes the scanner.
+
+<Video
+  mp4="/ummitos-qr.mp4"
+  webm="/ummitos-qr.webm"
+  poster="/ummitos-qr-poster.jpg"
+  caption="The QR scanner."
+/>
+
+## Battery usage
+
+Press `Super + B` to see battery use **Since unplug**, **Today**, over **7 days**, or for **All** of the log. It lists apps, some marked "estimated". The **Why** section shows brightness, battery used while asleep, average draw, Wi-Fi, Bluetooth, CPU and the power profile. The shell logs one sample a minute, plugged in or not.
+
+## Picture converter
+
+Press `Super + I`, drop pictures in, and pick PNG, JPG, WebP, AVIF, GIF, BMP, TIFF or ICO. Each new picture is saved beside the original under a free name. Pictures from the web, or from a folder you can't write to, are saved in Downloads. Only GIF and WebP keep an animation; other formats use its first frame. JPG turns transparency white, and ICO pictures are at most 256 pixels a side.
+
+## SAO menu
+
+Press `Super + M` for Profile, Party, Items, Message, Skills, Option and Logout. Click a skill to copy its command. Logout asks before it logs you out.
+
+## Keybind cheat sheet
+
+Press `Super + /` to see the shortcuts.

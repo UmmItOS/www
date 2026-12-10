@@ -1,0 +1,32 @@
+---
+title: Meetings and windows
+description: "Video calls and screen sharing on UmmItOS: which windows float, the hidden share banner, Brave's picture-in-picture, and one window per workspace."
+---
+
+UmmItOS keeps video calls and screen sharing working under Hyprland. A new install gets all of this. An existing install needs its Hyprland copy updated (see below).
+
+## What is set up for you
+
+- **Floating windows**: Proton VPN, Zoom and its toolbar, browser picture-in-picture, and the Google Meet window float. Hyprland no longer draws a border bigger than the window.
+- **The sharing banner**: the "is sharing your screen" bar moves to a hidden workspace, and the share keeps running. To stop sharing, use **Stop sharing** in the Google Meet tab.
+- **Screen sharing**: the portal keeps its permission, so a share does not ask again, and the frame rate is capped at 30. See [Security](/docs/v1.12.0/Security#screen-sharing).
+- **Hardware video in Brave**: a flag file turns on hardware video encoding. Check it at `brave://gpu`, where **Video Encode** should read `Hardware accelerated`.
+
+Some things no config file can set, such as Brave's picture-in-picture settings and Google Meet's resolution. The repository's guide, [`DOCS/MEETINGS.md`](https://github.com/UmmItOS/UmmItOS/blob/v1.12.0/DOCS/MEETINGS.md), has these steps and the troubleshooting commands.
+
+## One window per workspace
+
+**Settings → Misc → One window per workspace** gives every new window a workspace of its own. It is off by default. When it is off, a workspace keeps at most two tiled windows, and a third one moves to an empty workspace.
+
+It takes effect with the next window you open. On an existing install it does nothing until your Hyprland copy is updated.
+
+## Updating an existing install
+
+The installer copies the Hyprland config once, so changes in the repository do not reach `~/.config/hypr` by themselves. To update:
+
+1. Back up `~/.config/hypr/hyprland/windowrules.lua`.
+2. Copy `configs/hypr/hyprland/windowrules.lua` from the repository over it, unless you have edited that file. If you have, follow the steps in the guide.
+3. Check that `~/.config/hypr/hyprland.lua` loads `hyprland.windowrules`.
+4. Run `hyprctl reload && hyprctl configerrors`.
+
+The new rules only move windows opened after the reload.

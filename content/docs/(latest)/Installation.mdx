@@ -23,7 +23,7 @@ cd UmmItOS
 2. **GPU packages**: installs the AMD GPU packages when an AMD card is present.
 3. **Laptop packages**: installs laptop tools when a battery is detected.
 4. **oh-my-zsh**: sets up the Zsh framework.
-5. **Dotfiles**: copies the configs into `~/.config`.
+5. **Dotfiles**: copies the configs into `~/.config`, and offers to copy `brave-flags.conf` for hardware video encoding. It asks before it replaces an existing file.
 6. **Login screen**: installs `greetd` with the UmmItOS login screen and, if you agree, makes it the login manager in place of GDM, sddm, ly, or another login manager. The old one stays installed, so you can go back. If `greetd` cannot be enabled, the installer tries to enable the old one again.
 
 <Callout type="info">The repository also has `setup.sh`. It offers to install `git` and `paru` if they are missing, makes a shallow clone of the repository with its submodules, then offers to run `install-menu.sh`.</Callout>

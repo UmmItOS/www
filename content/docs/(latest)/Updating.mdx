@@ -34,11 +34,16 @@ Run it with `Super + Shift + Return`, the bar's update button, or `update.sh` di
 
 - An **Arch news box** at the top shows the five newest items from the [Arch Linux news feed](https://archlinux.org/feeds/news/). Each row is a clickable link, and the box caches the feed for 30 minutes.
 - **Pacman and AUR are separate steps.** Tick the steps to run, then press `y` on a row to give that step auto-yes. Pacman can still prompt you while the AUR step runs unattended.
+- **AUR packages are chosen first.** Press `p` to open the package list. Each package has its own auto-yes, and `r` shows what changed in a package. Long lists scroll. The AUR step carries a supply-chain warning, and Enter does not run AUR upgrades until you have opened that list with `p`.
 - When it finishes, a **Status box** reports this run and the one before it, how many packages were upgraded, added, and removed, what is still waiting, and whether a reboot is due for a new kernel.
 
 When it finishes, the results screen offers **Reboot now**, **Run again**, **Change the selection**, **Open a shell**, and **Exit**. On **Reboot now**, press `s` to switch to a soft reboot (`systemctl soft-reboot`). The row then shows "soft reboot". A soft reboot restarts userspace only and keeps the running kernel. After a kernel update it does a full reboot instead, and says so.
 
 The shell also checks for Arch news a while after login and every few hours. A new item from the past week is sent once as a critical notice.
+
+## Existing installs and Hyprland
+
+Hyprland keeps your own copy of its config. A new rule, or the **One window per workspace** switch, works only after you update that copy. See [Meetings and windows](/docs/configuration/meetings) for the steps.
 
 ## Health check
 

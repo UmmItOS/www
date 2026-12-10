@@ -46,9 +46,17 @@ Right-click the empty desktop for Displays…, Wallpaper…, Settings, and switc
   caption="Right-click the empty desktop for Displays, Wallpaper and Settings, and switches for what the desktop shows."
 />
 
+## Countdown card
+
+Add an exam or deadline in **Settings → Countdown**, and edit one with **Edit**. The desktop shows the next one, with its date and time and arrows for the others. UmmItOS sends a notice a day, an hour and ten minutes before it starts.
+
+## Claude Code usage card
+
+The card shows your 5-hour and weekly limits. It is off until you switch it on, in **Settings → Misc** or the desktop right-click menu. It reads Claude Code's own status line. It makes no requests of its own, never runs `claude`, does not read your token and does not poll. The numbers change when Claude Code replies to you. A custom status line hides some of Claude Code's footer hints, and a status line you already have is left as it is.
+
 ## DeepSeek balance card
 
-This desktop card shows what is left on your DeepSeek account. It is off by default. Turn it on from the desktop menu or the **Misc** page in Settings. On the **Misc** page:
+This desktop card shows what is left on your DeepSeek account. The card keeps a week of readings and draws them, with what you used today. It is off by default. Turn it on from the desktop menu or the **Misc** page in Settings. On the **Misc** page:
 
 - **DeepSeek API key**: paste your key and press Enter. It is saved in `~/.config/ummitos/deepseek.key`, which only your user can read. **Remove the key** deletes the file.
 - **Read the balance every**: 15 s, 30 s, 1 min (the default), 5 min, or 10 min. The card reads the balance only while it is switched on. The choice is saved as `deepseeksec=` (in seconds) in `~/.config/ummitos/desktop.conf`, and a value under 10 is ignored.
