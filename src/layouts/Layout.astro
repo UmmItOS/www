@@ -1,6 +1,7 @@
 ---
 import '@/app.css';
 import Icon from '@/components/Icon.astro';
+import { HomeSearch } from '@/components/home-search';
 import { OG_COMMON, SITE_URL } from '@/lib/seo';
 
 interface Props {
@@ -66,6 +67,9 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : undefined;
           <Icon name="mdi:arch" size={30} />
           UmmItOS
         </a>
+        <div class="flex flex-1 items-center justify-end">
+          <HomeSearch client:load />
+        </div>
       </div>
     </header>
     <slot />
