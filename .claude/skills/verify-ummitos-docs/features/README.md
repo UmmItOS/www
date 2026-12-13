@@ -45,7 +45,7 @@ Each feature file starts with an H1 title and one paragraph describing the user-
 | Feature | Journeys run | Result |
 |---|---|---|
 | Changelog | `changelog`, `changelog-from-frozen`, frozen `/Changelog` is a 404 | pass |
-| Docs navigation | `nav-installation`, `nav-versions`, `nav-version-missing` | pass |
+| Docs navigation | `nav-installation`, `nav-versions`, `nav-version-missing`, `nav-latest-changes` | pass |
 | Homepage | `home-hero`, `home-static` (link counts, build time format) | pass |
 | Embedded media | `media-desktop-shell`, `media-still`, `media-scroll`, `media-overview`, `media-frozen`, `media-check.sh` | pass |
 | SEO and link previews | `seo-check.mjs` (25 pages, 25 cards), and a run with a 263-character description, which it failed | pass |

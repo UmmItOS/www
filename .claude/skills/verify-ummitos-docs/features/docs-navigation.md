@@ -11,6 +11,7 @@ Every docs page shares one shell: a sidebar that groups pages under INSTALL, CON
 - `nav-prev-next` links to the neighbouring pages at the bottom of the page.
 - `nav-edit-link` links to the page's `.mdx` source on GitHub.
 - `nav-last-updated` shows "Last updated on" with the date of the page's last commit.
+- `nav-latest-changes` shows a notice under the version dropdown on latest pages only, reading "Docs updated in <latest>: N pages changed since <previous>", with a collapsed "Show changed pages" list. Each entry links the latest page, says Added, Updated or Removed in text, and links the same page in the previous version. It compares `content/docs/(latest)` with the next folder in `content/docs/meta.json`, ignores `Changelog.mdx` and the freeze script's `/docs/<version>` link rewrite, and is absent on frozen pages.
 
 ## How to get to it (user POV)
 
@@ -34,6 +35,8 @@ Preconditions:
 - **Follow a sidebar link.** Run `click|#nd-sidebar a[href="/docs/Packages"]`, `assert-url|/docs/Packages`, `assert-text|h1|Packages`, `assert-text|#nd-sidebar a[data-active="true"]|Packages`, then `shot|after-sidebar-click`. The URL, the title and the highlighted link all move to the new page.
 
 - **Switch version.** Run `goto|/docs/Installation`, `click-text|#nd-sidebar button|v1.9.1`, `waitfor|a[href="/docs/v1.9.0/Installation"]|5000`, `click|a[href="/docs/v1.9.0/Installation"]`, `assert-url|/docs/v1.9.0/Installation`, `assert-count|#nd-sidebar a[href="/docs/Changelog"]|==|0`, and `assert-count|a[href="https://github.com/UmmItOS/www/blob/master/content/docs/v1.9.0/Installation.mdx"]|==|1`. Back through the dropdown, `click|a[href="/docs/Installation"]` returns to the latest page. On a frozen page the sidebar and neighbour links carry `/docs/v1.9.0/...`, so the selectors in the other steps apply to the latest version only. From `/docs/configuration/wallpaper` the v1.5.0 option links to `/docs/v1.5.0`.
+
+- **Read the latest changes notice.** For v1.13.0 against v1.12.1 the list is 9 Updated pages, nothing Added or Removed. Run `goto|/docs/Installation`, `waitfor|#nd-sidebar [data-latest-changes]|8000`, `assert-text|#nd-sidebar [data-latest-changes]|Docs updated in v1.13.0: 9 pages changed since v1.12.1`, `assert-count|#nd-sidebar [data-latest-changes] details[open]|==|0`, `click|#nd-sidebar [data-latest-changes] summary`, `assert-count|#nd-sidebar [data-latest-changes] details[open]|==|1`, `assert-count|#nd-sidebar [data-latest-changes] li|==|9`, `assert-count|#nd-sidebar [data-latest-changes] a[href="/docs/configuration/quickshell"]|==|1`, `assert-count|#nd-sidebar [data-latest-changes] a[href="/docs/v1.12.1/configuration/quickshell"][aria-label*="v1.12.1"]|==|1`, `assert-text|#nd-sidebar [data-latest-changes] ul|Updated`, then `shot|latest-changes`. Then on a frozen page run `goto|/docs/v1.12.1/Installation`, `waitfor|#nd-sidebar|8000`, and `assert-count|[data-latest-changes]|==|0`. Second view: `git diff --no-index --stat 'content/docs/v1.12.1' 'content/docs/(latest)'` lists those 9 pages plus `Changelog.mdx`, `meta.json` and the pages that differ only by the link rewrite, which the notice ignores.
 
 The whole journey, as it was run:
 
