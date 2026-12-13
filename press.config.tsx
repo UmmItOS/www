@@ -1,6 +1,7 @@
 import { createPress, recommendedPreset } from '@fumapress/astro/config';
 import { docsSource } from './src/lib/source';
-import { SITE_NAME, SITE_URL, isFrozen, latestEquivalent, searchTitle } from './src/lib/seo';
+import { SITE_NAME, SITE_URL, cardFor, homeCard, isFrozen, latestEquivalent, searchTitle } from './src/lib/seo';
+import { OgCard, ogFonts } from './src/lib/og-card';
 import { getVersionChanges } from './src/lib/version-changes';
 import { markVersionChanges } from './src/lib/version-change-marks';
 import type { HeadTag } from '@fumapress/core';
@@ -35,6 +36,19 @@ export const app = createPress(docsSource).plugins(homeSitemap);
 
 export default app.config({
   preset: recommendedPreset({
+    ogImage: {
+      options: { fonts: ogFonts() },
+      getImage(page) {
+        const slugs = seoSlugs(page.slugs);
+        const equivalent = isFrozen(slugs) ? latestEquivalent(slugs) : undefined;
+        const card = equivalent
+          ? cardFor(equivalent)
+          : isFrozen(slugs)
+            ? homeCard()
+            : cardFor(page as unknown as Parameters<typeof cardFor>[0]);
+        return { node: <OgCard card={card} /> };
+      },
+    },
     sitemap: {
       additionalEntries: [{ loc: SITE_URL }],
       async getEntry(page) {

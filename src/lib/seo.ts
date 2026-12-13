@@ -84,7 +84,8 @@ export type Card = { title: string; blurb: string; section: string; poster: stri
 
 // The first clip poster or still on the page, so the card shows the feature itself.
 function posterOf(page: Page): string {
-  const mdx = readFileSync(join(process.cwd(), 'content/docs', page.path), 'utf8');
+  const rel = page.path.startsWith('docs/') ? page.path.slice('docs/'.length) : page.path;
+  const mdx = readFileSync(join(process.cwd(), 'content/docs', rel), 'utf8');
   const poster = /poster="\/([^"]+)"/.exec(mdx) ?? /<Shot[^>]*src="\/([^"]+)"/.exec(mdx);
   return poster?.[1] ?? DEFAULT_POSTER;
 }
@@ -99,7 +100,7 @@ function shorten(text: string, max: number): string {
 }
 
 export function cardFor(page: Page): Card {
-  const top = page.slugs[0] ?? '';
+  const top = bare(page.slugs)[0] ?? '';
   const section = groups().get(top) ?? 'Docs';
   return {
     title: page.data.title.trim(),
