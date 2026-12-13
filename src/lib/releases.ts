@@ -13,7 +13,6 @@ export async function getReleases(): Promise<Release[]> {
       'https://api.github.com/repos/UmmItOS/UmmItOS/releases?per_page=100',
       {
         headers: { Accept: 'application/vnd.github+json' },
-        next: { revalidate: 3600 },
       },
     );
     if (!res.ok) return [];

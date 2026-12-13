@@ -34,13 +34,17 @@ const DEFAULT_POSTER = 'ummitos-dashboard-poster.jpg';
 
 export const isFrozen = (slugs: readonly string[] = []) => FROZEN.test(slugs[0] ?? '');
 
+// The Astro source prefixes slugs with the `docs` base; the helpers below take slugs without it.
+const bare = (slugs: readonly string[]): string[] => (slugs[0] === 'docs' ? slugs.slice(1) : [...slugs]);
+
 export function latestPages(): Page[] {
-  return source.getPages().filter((p) => !isFrozen(p.slugs));
+  return source.getPages().filter((p) => !isFrozen(bare(p.slugs)));
 }
 
 // The same page in the latest docs, for a frozen page. The latest page is the one search engines should rank.
 export function latestEquivalent(slugs: readonly string[]): Page | undefined {
-  return isFrozen(slugs) ? source.getPage(slugs.slice(1)) : undefined;
+  const bareSlugs = bare(slugs);
+  return isFrozen(bareSlugs) ? source.getPage(['docs', ...bareSlugs.slice(1)]) : undefined;
 }
 
 export function docsVersion(): string {
@@ -49,8 +53,9 @@ export function docsVersion(): string {
 }
 
 export function searchTitle(page: Page): string {
-  const base = SEARCH_TITLES[page.slugs.join('/')] ?? page.data.title.trim();
-  return isFrozen(page.slugs) ? `${base} (${page.slugs[0]})` : base;
+  const slugs = bare(page.slugs);
+  const base = SEARCH_TITLES[slugs.join('/')] ?? page.data.title.trim();
+  return isFrozen(slugs) ? `${base} (${slugs[0]})` : base;
 }
 
 // The group in the sidebar a latest page sits under, read from the separators in the docs meta.json.
@@ -71,8 +76,8 @@ export const HOME_OG = '/og/home.png';
 
 // The image a page shares: its own for the latest docs, the latest page's for a frozen one.
 export function ogImageFor(page: Page): string {
-  const target = isFrozen(page.slugs) ? latestEquivalent(page.slugs) : page;
-  return target ? ogPath(target.slugs) : HOME_OG;
+  const target = isFrozen(bare(page.slugs)) ? latestEquivalent(page.slugs) : page;
+  return target ? ogPath(bare(target.slugs)) : HOME_OG;
 }
 
 export type Card = { title: string; blurb: string; section: string; poster: string; version: string };
