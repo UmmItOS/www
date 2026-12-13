@@ -4,7 +4,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 ## Baseline preconditions
 
-- Launch with `$S/launch.sh`. The site is then at `http://127.0.0.1:3100`, built into the isolated dist dir `.verify/next`.
+- Launch with `$S/launch.sh`. The site is then at `http://127.0.0.1:3100`, built into the isolated dist dir `.verify/astro`.
 - Run `$S/doctor.sh` and require `DOCTOR: OK`, with the build revision equal to `HEAD` (or the `+dirty` you expect).
 - Network is required: `api.github.com` (Changelog data, repo card), `api.iconify.design` (icons), `youtube.com` (homepage video). If one is unreachable, report the unmet precondition.
 - There is no seed data and no state to restore. The site is read-only.
@@ -25,7 +25,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 - Record the feature ID and entry point in the label, for example `search-hotkey`.
 - A mutation does not exist here, so the second view is a read of an independent source: `gh api` for versions, `curl -I` for assets, `git log` for last-updated.
 - Report an unreachable path with the attempted command and the unmet precondition.
-- Do not report a skipped entry point as verified through a different path. A search proof that only fetches `/api/search` is not a search proof.
+- Do not report a skipped entry point as verified through a different path. A search proof that only fetches `/api/search.json` is not a search proof.
 
 ## Feature entry contract
 

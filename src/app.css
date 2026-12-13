@@ -1,0 +1,121 @@
+@import '@fumapress/astro/css/default.css';
+
+@theme {
+  --default-font-family: 'Inter', ui-sans-system, system-ui, sans-serif;
+}
+
+:root {
+  --font-eb-garamond: 'EB Garamond', Georgia, serif;
+  /* Dark is the only theme. Defaulting the variables here stops the light flash while Astro swaps documents before the provider re-applies the dark class. */
+  color-scheme: dark;
+  --color-fd-background: #121212;
+  --color-fd-foreground: #ebebeb;
+  --color-fd-muted: #212121;
+  --color-fd-muted-foreground: #b8b8b8cc;
+  --color-fd-popover: #1e1e1e;
+  --color-fd-popover-foreground: #dedede;
+  --color-fd-card: #191919;
+  --color-fd-card-foreground: #fafafa;
+  --color-fd-border: #6663;
+  --color-fd-primary: #fafafa;
+  --color-fd-primary-foreground: #171717;
+  --color-fd-secondary: #212121;
+  --color-fd-secondary-foreground: #ebebeb;
+  --color-fd-accent: #6868684d;
+  --color-fd-accent-foreground: #e6e6e6;
+  --color-fd-ring: #8c8c8c;
+  --color-fd-overlay: #0003;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EB_Garamond/static/EBGaramond-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EB_Garamond/static/EBGaramond-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EB_Garamond/static/EBGaramond-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/EB_Garamond/static/EBGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bitcount Grid Double';
+  src: url('/fonts/Bitcount_Grid_Double/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/Fredoka/Fredoka-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+#nd-sidebar p {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-fd-foreground);
+  opacity: 0.85;
+}
+
+#nd-sidebar a {
+  color: var(--color-fd-muted-foreground);
+}
+#nd-sidebar a:hover {
+  color: var(--color-fd-foreground);
+}
+#nd-sidebar a[data-active='true'] {
+  color: var(--color-fd-foreground);
+  font-weight: 600;
+}
+
+/* Base UI sizes the sidebar viewport content to its widest row, which pushes changed-page pills past the sidebar edge. */
+#nd-sidebar [data-id$='-viewport'] > div,
+#nd-sidebar-mobile [data-id$='-viewport'] > div {
+  min-width: 0 !important;
+  width: 100%;
+}
+
+/* The Base UI scroll root lacks the overflow clipping the Radix one had, so sidebar overflow grows the page and breaks sticky positioning. */
+#nd-sidebar .min-h-0,
+#nd-sidebar-mobile .min-h-0 {
+  overflow: hidden;
+}
+
+/* Frosted search panel, matching the blurred page behind it. */
+.backdrop-blur-xs {
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+[role='dialog'].max-w-screen-sm {
+  background-color: color-mix(in oklab, var(--color-fd-popover) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+}

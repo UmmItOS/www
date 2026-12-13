@@ -1,0 +1,79 @@
+---
+import '@/app.css';
+import Icon from '@/components/Icon.astro';
+import { HomeSearch } from '@/components/home-search';
+import { OG_COMMON, SITE_URL } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogType?: string;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
+} = Astro.props;
+
+const siteUrl = (Astro.site ?? new URL(SITE_URL)).href;
+const canonicalUrl = canonical ? new URL(canonical, siteUrl).href : undefined;
+const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : undefined;
+---
+
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="application-name" content="UmmItOS" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={OG_COMMON.siteName} />
+    <meta property="og:locale" content={OG_COMMON.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && ogImageWidth && <meta property="og:image:width" content={ogImageWidth} />}
+    {ogImageUrl && ogImageHeight && <meta property="og:image:height" content={ogImageHeight} />}
+    {ogImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex flex-col min-h-screen [--fd-layout-width:1400px]">
+    <header class="sticky top-0 z-40 border-b bg-fd-background/80 backdrop-blur-lg">
+      <div class="mx-auto flex h-14 w-full max-w-(--fd-layout-width) items-center px-4">
+        <a href="/" class="inline-flex items-center gap-2.5 font-semibold">
+          <Icon name="mdi:arch" size={30} />
+          UmmItOS
+        </a>
+      </div>
+    </header>
+    <div class="pointer-events-none fixed top-0 right-4 z-50 flex h-14 items-center">
+      <HomeSearch client:load />
+    </div>
+    <slot />
+  </body>
+</html>
