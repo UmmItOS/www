@@ -1,13 +1,8 @@
-import { getCollection } from 'astro:content';
-import { toFumadocsSource } from '@fumadocs/astro/source';
 import { createPress } from '@fumapress/astro/config';
 import { Icon } from '@iconify/react';
+import { docsSource } from './src/lib/source';
 
-export const app = createPress(
-  toFumadocsSource(await getCollection('docs'), await getCollection('meta'), {
-    baseDir: 'docs',
-  }),
-);
+export const app = createPress(docsSource);
 
 export default app.config({
   site: {
