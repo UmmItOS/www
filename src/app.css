@@ -75,3 +75,10 @@
   color: var(--color-fd-foreground);
   font-weight: 600;
 }
+
+/* Base UI sizes the sidebar viewport content to its widest row, which pushes changed-page pills past the sidebar edge. */
+#nd-sidebar [data-id$='-viewport'] > div,
+#nd-sidebar-mobile [data-id$='-viewport'] > div {
+  min-width: 0 !important;
+  width: 100%;
+}
