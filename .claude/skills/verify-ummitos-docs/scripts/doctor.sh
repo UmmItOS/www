@@ -26,11 +26,11 @@ fi
 
 ok "build revision: $(cat "$run/build-rev" 2>/dev/null || echo unknown); HEAD is $(git rev-parse --short HEAD)"
 
-if [[ -f .verify/next/BUILD_ID ]]; then
-  newer=$(find src content public next.config.mjs source.config.ts package.json bun.lock tsconfig.json -type f -newer .verify/next/BUILD_ID 2>/dev/null | head -3 | tr '\n' ' ')
+if [[ -f .verify/astro/.build-marker ]]; then
+  newer=$(find src content public astro.config.mjs press.config.tsx package.json bun.lock tsconfig.json -type f -newer .verify/astro/.build-marker 2>/dev/null | head -3 | tr '\n' ' ')
   if [[ -z $newer ]]; then ok "build is current with the sources"; else bad "STALE build; newer sources: $newer(relaunch with --rebuild)"; fi
 else
-  bad "no build output at .verify/next"
+  bad "no build output at .verify/astro"
 fi
 
 base="http://127.0.0.1:$port"

@@ -8,7 +8,7 @@ Every page carries a search title and description, Open Graph and Twitter tags, 
 - `seo-og` sets `og:title`, `og:description`, `og:url`, `og:site_name`, `og:locale`, `og:image` (with width, height and alt) and `twitter:card` as `summary_large_image`.
 - `seo-image` serves `/og/<page>.png` as a 1200x630 PNG under 3 MB for every page of the latest docs, plus `/og/home.png`.
 - `seo-canonical` makes the canonical link the page's own URL, and for a frozen version the same page in the latest docs. A frozen page shares the latest page's image and has its version in its title.
-- `seo-sitemap` lists the homepage and the latest pages only, and `robots.txt` names the sitemap and disallows `/api/`.
+- `seo-sitemap` lists the homepage and the latest pages only. `robots.txt` is the preset-managed default and names the sitemap.
 
 ## How to get to it (user POV)
 

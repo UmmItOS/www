@@ -64,8 +64,8 @@ Format of the timestamp, which the DOM splits with a comment node: `$S/capture.s
 
 - Two links point at `/docs`. `click|a[href="/docs"]` takes the first in the page, so use `click-text` with `Read Documentation` for the hero button.
 - The version also appears in the terminal preview (`UmmItOS v…`). `span.text-green-400` targets the hero badge only.
-- The version is fetched with an hourly revalidation (`src/lib/version.ts`), so a production page can lag the latest release by up to an hour and then refresh without a rebuild. In this isolated build it stays at what the build fetched until `launch.sh --rebuild`. A mismatch is stale data first, not a bug.
+- The version is fetched at build time in the homepage frontmatter (`src/lib/version.ts` via `src/pages/index.astro`), so it stays at what the build fetched until the next build; production likewise only refreshes on rebuild and deploy. In this isolated build it stays until `launch.sh --rebuild`. A mismatch is stale data first, not a bug.
 - When the GitHub request fails or is rate limited, the badge silently shows the fallback `v0.7.0`, not an older tag. A `v0.7.0` badge means the version lookup failed.
-- `Last built` is the time of the isolated build, fixed when the build starts (`next.config.mjs`), so hourly revalidation does not change it and it is not production's time. The two spans sit in the first `div` of the inner `main` (`main > div:first-child` resolves there). The DOM text is `Last built <!-- -->2026-…`, with a comment node, so assert `Last built` and the timestamp separately.
+- `Last built` is the time of the isolated build, fixed in the homepage frontmatter when the build runs (`src/pages/index.astro`), and it is not production's time. The two spans sit in the first `div` of the inner `main` (`main > div:first-child` resolves there). The DOM text is `Last built <!-- -->2026-…`, with a comment node, so assert `Last built` and the timestamp separately.
 - The video thumbnail comes from `img.youtube.com`. Offline, the poster is empty but the play button and iframe logic still work.
-- The page shows a Next.js dev badge only in development; this skill runs the production build.
+- Astro's dev toolbar shows only in development; this skill runs the production build.

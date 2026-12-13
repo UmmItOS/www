@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build an isolated copy of the site and serve it on 127.0.0.1 for verification.
 # Usage: launch.sh [--port 3100] [--rebuild]
-# Own dist dir (.verify/next) and own port, so it never touches the user's
-# .next or a dev server on :3000. State lives in .verify/run, proof in .verify/evidence.
+# Own dist dir (.verify/astro) and own port, so it never touches the user's
+# dist/ or a dev server on :3000. State lives in .verify/run, proof in .verify/evidence.
 set -euo pipefail
 
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -29,33 +29,26 @@ if ss -ltn 2>/dev/null | grep -q ":$port "; then
   echo "port $port is in use by a process this run did not start; pick another with --port" >&2
   exit 1
 fi
-[[ -f node_modules/next/dist/bin/next ]] || { echo "dependencies missing: run bun install" >&2; exit 1; }
+[[ -f node_modules/astro/bin/astro.mjs ]] || { echo "dependencies missing: run bun install" >&2; exit 1; }
 
-export NEXT_DIST_DIR=.verify/next
-export NODE_OPTIONS=--no-deprecation
-next="node node_modules/next/dist/bin/next"
+astro="node node_modules/astro/bin/astro.mjs"
+marker=.verify/astro/.build-marker
 
 stale=0
-if [[ ! -f .verify/next/BUILD_ID ]]; then
+if [[ ! -f $marker ]]; then
   stale=1
-elif [[ -n $(find src content public next.config.mjs source.config.ts package.json bun.lock tsconfig.json -type f -newer .verify/next/BUILD_ID 2>/dev/null | head -1) ]]; then
+elif [[ -n $(find src content public astro.config.mjs press.config.tsx package.json bun.lock tsconfig.json -type f -newer $marker 2>/dev/null | head -1) ]]; then
   stale=1
 fi
 if (( rebuild || stale )); then
-  echo "building (isolated dist .verify/next) ..."
-  # A custom distDir makes `next build` add .verify/next/types to the tracked
-  # tsconfig.json. Snapshot it (mtime included) and put it back, so a
-  # verification run never leaves a dirty working tree.
-  cp -p tsconfig.json "$run/tsconfig.json.orig"
-  restore_tsconfig() { cp -p "$run/tsconfig.json.orig" tsconfig.json; }
-  trap restore_tsconfig EXIT
-  $next build > "$run/build.log" 2>&1 || { tail -25 "$run/build.log" >&2; echo "build failed" >&2; exit 1; }
-  restore_tsconfig
-  trap - EXIT
+  echo "building (isolated dist .verify/astro) ..."
+  rm -f "$marker"
+  $astro build --outDir .verify/astro > "$run/build.log" 2>&1 || { tail -25 "$run/build.log" >&2; echo "build failed" >&2; exit 1; }
+  touch "$marker"
 fi
 
 rev=$(git rev-parse --short HEAD)
-[[ -n $(git status --porcelain -- src content public next.config.mjs 2>/dev/null) ]] && rev="$rev+dirty"
+[[ -n $(git status --porcelain -- src content public astro.config.mjs press.config.tsx 2>/dev/null) ]] && rev="$rev+dirty"
 echo "$rev" > "$run/build-rev"
 
 run_id=$(date -u +%Y%m%dT%H%M%SZ)
@@ -63,7 +56,9 @@ echo "$run_id" > "$run/run-id"
 mkdir -p ".verify/evidence/$run_id"
 echo "$port" > "$run/port"
 
-setsid sh -c "echo \$\$ > $run/server.pid; exec $next start -p $port -H 127.0.0.1" > "$run/server.log" 2>&1 &
+# --ignore-lock keeps preview in the foreground under our pid (agent-launched
+# preview otherwise daemonizes) and writes no preview lock file.
+setsid sh -c "echo \$\$ > $run/server.pid; exec $astro preview --outDir .verify/astro --ignore-lock --port $port --host 127.0.0.1" > "$run/server.log" 2>&1 &
 
 for _ in $(seq 1 60); do
   if curl -fsS -o /dev/null --max-time 2 "http://127.0.0.1:$port/" 2>/dev/null; then

@@ -1,6 +1,6 @@
 # Fonts and image for the link-preview cards
 
-The cards (`src/app/og/`) are drawn at build time with `next/og`. These files are Latin subsets of open fonts.
+The cards (`src/pages/og/[...slug].png.ts`, `src/lib/og-card.tsx`) are drawn at build time with takumi-js. These files are Latin subsets of open fonts.
 
 - `Inter-Regular.ttf`, `Inter-Bold.ttf`: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 - `JetBrainsMono-Regular.ttf`: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
