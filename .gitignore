@@ -9,6 +9,8 @@ pnpm-lock.yaml
 .contentlayer
 .content-collections
 .source
+/.astro/
+/dist/
 
 # test & build
 /coverage
