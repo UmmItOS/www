@@ -23,7 +23,25 @@ Every shell keybinding is an IPC call, so `ipc call` works for anything the shor
 shellcheck install-menu.sh post-install.sh setup.sh install/*.sh lib/*.sh script/**/*.sh
 ```
 
-There is no test suite and no CI. A change is checked by running `shellcheck` and the shell, then reading the shell's log.
+There is no CI except the review bot. The `check-*` scripts in `.claude/skills/verify-ummitos/scripts/` test parts on their own. A change is checked by running `shellcheck` and the shell, then reading the shell's log.
+
+## Test an install in a VM
+
+`vm.sh` boots the official Arch ISO in QEMU, so an install can be tested without touching real hardware. Its log follows the VM's serial console.
+
+```shell
+V=.claude/skills/verify-ummitos/scripts
+$V/vm.sh start        # boot the Arch ISO, log in, point it at mirrors, serve the repo files
+$V/vm.sh install      # the standard install in the VM
+$V/vm.sh install luks # the full encryption install, with the passphrase ummitos
+$V/vm.sh live         # boot the live ISO in the VM
+$V/vm.sh log          # follow the VM serial console
+$V/vm.sh down
+```
+
+## Language servers for Claude Code
+
+Run `.claude/lsp/setup.sh` from a clone, with Claude Code installed. It installs the QML and Bash language servers the Claude Code LSP tool needs, then run `/reload-plugins` in Claude Code.
 
 ## Contributing
 

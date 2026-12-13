@@ -7,9 +7,31 @@ description: "Install UmmItOS on Arch Linux: git clone, run ./install-menu.sh, p
 
 Check the [Prerequisites](/docs/Prerequisites): Arch Linux, a normal user (not root), and an AMD GPU.
 
+There are three ways in. Try the live ISO without installing anything, install fresh from the official Arch ISO, or run the installer on an existing Arch install.
+
+## Try it first (live ISO)
+
+The repository builds a live ISO (`iso/build.sh`, with Docker and the submodules checked out) that boots straight into the desktop. Nothing is installed and changes are lost at shutdown. You are logged in as `ummitos` without a password prompt. The password is also `ummitos`, which is what the lock screen asks for, so the lock screen can unlock. The wallpaper is one drawn UmmItOS picture, not the owner's folder.
+
+The live ISO carries no installer, on purpose. To install, boot the official Arch ISO and use the next section.
+
+## Install from the official Arch ISO
+
+Boot the official Arch ISO while connected to the internet, then run:
+
+```shell
+archinstall --config-url https://raw.githubusercontent.com/UmmItOS/UmmItOS/master/install/archinstall/config.json
+```
+
+This opens guided archinstall with the UmmItOS config: GRUB as the bootloader, NetworkManager, PipeWire, the `linux` kernel, and `git`, `base-devel` and `curl`. You pick the disk, user, passwords and time zone in the archinstall menu. Encrypting the root partition there is archinstall's standard option, and `/boot` stays readable.
+
+For full disk encryption including `/boot`, run `install/archinstall/install.sh` from a clone instead and choose **2) Full encryption**. It is UEFI only. It wipes the disk you pick, after you retype its name to confirm. GRUB asks for the passphrase at boot, and the initramfs asks again.
+
+Either way, at the first boot `ummitos-first-boot` clones the newest release into `~/UmmItOS`, runs `install-menu.sh` unattended, then reboots. If it fails, a notice above the login prompt points to the log at `/var/log/ummitos-first-boot.log`, and `sudo systemctl start ummitos-first-boot` tries again.
+
 ## Install
 
-Clone the repository with its submodules (the submodules include the default wallpapers), then run the installer:
+On an existing Arch install, clone the repository with its submodules (the submodules include the default wallpapers), then run the installer:
 
 ```shell
 git clone --recursive https://github.com/UmmItOS/UmmItOS.git
@@ -17,7 +39,7 @@ cd UmmItOS
 ./install-menu.sh
 ```
 
-`install-menu.sh` is the only installer. It opens a checklist in the terminal: tick the steps you want and they run one after another.
+`install-menu.sh` is the installer for an existing Arch install. It opens a checklist in the terminal: tick the steps you want and they run one after another. Run it with `UMMITOS_UNATTENDED=1` and it asks nothing, runs the picked steps in order, and stops at the first failure.
 
 1. **Main packages**: installs the UmmItOS packages with `paru`, then asks before enabling Bluetooth and NetworkManager at boot. It skips either one if it is not installed or is already enabled.
 2. **GPU packages**: installs the AMD GPU packages when an AMD card is present.
