@@ -3,7 +3,7 @@ import { docsSource } from './src/lib/source';
 import { SITE_NAME, SITE_URL, isFrozen, latestEquivalent, ogImageFor, searchTitle } from './src/lib/seo';
 import { getVersionChanges } from './src/lib/version-changes';
 import { markVersionChanges } from './src/lib/version-change-marks';
-import type { HeadTag } from '@fumapress/core';
+import type { HeadTag, Plugin } from '@fumapress/core';
 
 const FONT_LINKS: HeadTag[] = [
   { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
@@ -31,7 +31,73 @@ const homeSitemap = {
   },
 };
 
-export const app = createPress(docsSource).plugins(homeSitemap);
+function DocsFooter({ githubUrl }: { githubUrl?: string }) {
+  return (
+    <footer className="mt-14 border-t border-fd-border/60 pt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {githubUrl && (
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-fd-muted-foreground hover:text-fd-foreground transition-colors"
+        >
+          Found an issue? Edit this page
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={16}
+            height={16}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="w-3.5 h-3.5 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:opacity-80"
+          >
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+        </a>
+      )}
+      <div className="flex items-center gap-2.5 text-xs text-fd-muted-foreground">
+        <a href="https://github.com/UmmItOS" target="_blank" rel="noopener noreferrer" className="hover:text-fd-foreground transition-colors">
+          GitHub
+        </a>
+        <span className="h-1 w-1 rounded-full bg-fd-muted-foreground/40" />
+        <a
+          href="https://github.com/UmmItOS/UmmItOS/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-fd-foreground transition-colors"
+        >
+          GPL-3.0
+        </a>
+        <span className="h-1 w-1 rounded-full bg-fd-muted-foreground/40" />
+        <span>© {new Date().getFullYear()} UmmIt Kin</span>
+      </div>
+    </footer>
+  );
+}
+
+const docsFooterPlugin = {
+  name: 'site:docs-footer',
+  async slots(env: { page?: unknown }) {
+    if (!env.page) return;
+    const data = await this.getPageData(env.page as never);
+    return [
+      {
+        name: 'site:docs-footer',
+        region: 'footer',
+        component: DocsFooter,
+        props: { githubUrl: data.githubUrl },
+      },
+    ];
+  },
+} as Plugin<any, any>;
+
+export const app = createPress(docsSource).plugins(homeSitemap, docsFooterPlugin);
 
 export default app.config({
   preset: recommendedPreset({
