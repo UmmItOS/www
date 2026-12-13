@@ -39,7 +39,7 @@ function SearchButtons() {
         data-search-full=""
         aria-label="Open Search"
         onClick={() => setOpenSearch(true)}
-        className="hidden w-full max-w-[240px] items-center gap-2 rounded-full border bg-fd-secondary/50 p-1.5 ps-2.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground md:inline-flex"
+        className="pointer-events-auto hidden w-60 items-center gap-2 rounded-full border bg-fd-secondary/50 p-1.5 ps-2.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground md:inline-flex"
       >
         {SEARCH_ICON}
         <span className="flex-1 text-start">Search</span>
@@ -54,7 +54,7 @@ function SearchButtons() {
         data-search-full=""
         aria-label="Open Search"
         onClick={() => setOpenSearch(true)}
-        className="inline-flex items-center justify-center rounded-md p-2 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground md:hidden"
+        className="pointer-events-auto inline-flex items-center justify-center rounded-md p-2 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground md:hidden"
       >
         {SEARCH_ICON}
       </button>
