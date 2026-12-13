@@ -36,7 +36,6 @@ export function OgCard({ card }: { card: Card }) {
     >
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 560, padding: '60px 0 60px 64px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={icon} width={56} height={56} style={{ borderRadius: 14 }} alt="" />
           <div style={{ display: 'flex', fontFamily: 'Title', fontSize: 34, color: '#fff' }}>UmmItOS</div>
         </div>
@@ -60,7 +59,6 @@ export function OgCard({ card }: { card: Card }) {
           boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={poster} width={640} height={450} style={{ objectFit: 'cover' }} alt="" />
       </div>
       <div

@@ -1,7 +1,6 @@
 import { createPress, recommendedPreset } from '@fumapress/astro/config';
 import { docsSource } from './src/lib/source';
-import { SITE_NAME, SITE_URL, cardFor, homeCard, isFrozen, latestEquivalent, searchTitle } from './src/lib/seo';
-import { OgCard, ogFonts } from './src/lib/og-card';
+import { SITE_NAME, SITE_URL, isFrozen, latestEquivalent, ogImageFor, searchTitle } from './src/lib/seo';
 import { getVersionChanges } from './src/lib/version-changes';
 import { markVersionChanges } from './src/lib/version-change-marks';
 import type { HeadTag } from '@fumapress/core';
@@ -36,19 +35,8 @@ export const app = createPress(docsSource).plugins(homeSitemap);
 
 export default app.config({
   preset: recommendedPreset({
-    ogImage: {
-      options: { fonts: ogFonts() },
-      getImage(page) {
-        const slugs = seoSlugs(page.slugs);
-        const equivalent = isFrozen(slugs) ? latestEquivalent(slugs) : undefined;
-        const card = equivalent
-          ? cardFor(equivalent)
-          : isFrozen(slugs)
-            ? homeCard()
-            : cardFor(page as unknown as Parameters<typeof cardFor>[0]);
-        return { node: <OgCard card={card} /> };
-      },
-    },
+    ogImage: false,
+    robots: { rules: [{ userAgent: '*', allow: '/', disallow: '/api/' }] },
     sitemap: {
       additionalEntries: [{ loc: SITE_URL }],
       async getEntry(page) {
@@ -74,12 +62,17 @@ export default app.config({
     const equivalent = latestEquivalent(slugs);
     const targetUrl = equivalent ? equivalent.url.replace(/^\/docs\/docs(?=\/|$)/, '/docs') : page.url;
     const canonical = this.absoluteUrl(targetUrl);
+    const image = this.absoluteUrl(ogImageFor(page as unknown as Parameters<typeof ogImageFor>[0]));
     return [
       { tag: 'title', children: shared },
       { tag: 'meta', attrs: { property: 'og:title', content: shared } },
       { tag: 'meta', attrs: { name: 'twitter:title', content: shared } },
       { tag: 'link', attrs: { rel: 'canonical', href: canonical } },
       { tag: 'meta', attrs: { property: 'og:url', content: canonical } },
+      { tag: 'meta', attrs: { property: 'og:image', content: image } },
+      { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+      { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+      { tag: 'meta', attrs: { name: 'twitter:image', content: image } },
     ];
   },
   ui: {
