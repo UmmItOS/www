@@ -1,6 +1,6 @@
 import { createPress, recommendedPreset } from '@fumapress/astro/config';
 import { docsSource } from './src/lib/source';
-import { SITE_NAME, SITE_URL, isFrozen, latestEquivalent, ogImageFor, searchTitle } from './src/lib/seo';
+import { OG_COMMON, SITE_NAME, SITE_URL, isFrozen, latestEquivalent, ogImageFor, searchTitle } from './src/lib/seo';
 import { getVersionChanges } from './src/lib/version-changes';
 import { markVersionChanges } from './src/lib/version-change-marks';
 import type { HeadTag, Plugin } from '@fumapress/core';
@@ -138,6 +138,8 @@ export default app.config({
       { tag: 'meta', attrs: { property: 'og:image', content: image } },
       { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
       { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+      { tag: 'meta', attrs: { property: 'og:locale', content: OG_COMMON.locale } },
+      { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
       { tag: 'meta', attrs: { name: 'twitter:image', content: image } },
     ];
   },
