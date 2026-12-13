@@ -68,7 +68,7 @@ export function HomeSearch() {
       pathname="/"
       params={{}}
       navigate={navigate}
-      theme={{ defaultTheme: 'dark', enableSystem: false }}
+      theme={{ forcedTheme: 'dark', defaultTheme: 'dark', enableSystem: false }}
       search={{
         options: { type: 'static' },
         hotKey: [{ display: VIM_ICON, key: '/' }],

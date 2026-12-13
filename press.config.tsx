@@ -155,7 +155,7 @@ export default app.config({
       });
     },
     providerProps: {
-      theme: { defaultTheme: 'dark', enableSystem: false },
+      theme: { forcedTheme: 'dark', defaultTheme: 'dark', enableSystem: false },
       search: {
         options: { type: 'static' },
         hotKey: [
