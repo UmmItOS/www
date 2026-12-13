@@ -1,18 +1,19 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { docsVersion, isFrozen } from '@/lib/seo';
 
 export type ChangeStatus = 'added' | 'updated' | 'removed';
-export type LatestChange = {
+export type DocsChange = {
   relativePath: string;
   title: string;
   status: ChangeStatus;
-  latestUrl: string | null;
+  currentUrl: string | null;
   previousUrl: string | null;
 };
-export type LatestChanges = { latestVersion: string; previousVersion: string; changes: LatestChange[] };
+// version and previousVersion are folders under content/docs, so the latest one is `(latest)`.
+export type VersionChanges = { version: string; previousVersion: string; changes: DocsChange[] };
 
 const DOCS = join(process.cwd(), 'content/docs');
+const LATEST = '(latest)';
 
 // MDX paths under dir in sidebar order: meta.json pages first, then the rest by name.
 function walk(dir: string, prefix = ''): string[] {
@@ -34,7 +35,8 @@ function mdxFiles(version: string): Map<string, string> {
     walk(join(DOCS, version))
       // Frozen versions drop the Changelog on purpose.
       .filter((rel) => rel !== 'Changelog.mdx')
-      .map((rel) => [rel, readFileSync(join(DOCS, version, rel), 'utf8')]),
+      // Undo the freeze script's link rewrite so only real edits count.
+      .map((rel) => [rel, readFileSync(join(DOCS, version, rel), 'utf8').replaceAll(`/docs/${version}`, '/docs')]),
   );
 }
 
@@ -49,34 +51,34 @@ function urlFor(base: string, rel: string): string {
   return slug ? `${base}/${slug}` : base;
 }
 
-function compute(): LatestChanges | null {
-  const versions: string[] = JSON.parse(readFileSync(join(DOCS, 'meta.json'), 'utf8')).pages;
-  const i = versions.indexOf('(latest)');
-  const previousVersion = i < 0 ? undefined : versions[i + 1];
-  if (!previousVersion || !isFrozen([previousVersion]) || !existsSync(join(DOCS, previousVersion))) return null;
+const baseOf = (version: string) => (version === LATEST ? '/docs' : `/docs/${version}`);
 
-  const latest = mdxFiles('(latest)');
+function compare(version: string, previousVersion: string): VersionChanges {
+  const current = mdxFiles(version);
   const previous = mdxFiles(previousVersion);
-  const changes: LatestChange[] = [];
-  for (const rel of new Set([...latest.keys(), ...previous.keys()])) {
-    const latestMdx = latest.get(rel) ?? null;
-    // Undo the freeze script's link rewrite so only real edits count.
-    const previousMdx = previous.get(rel)?.replaceAll(`/docs/${previousVersion}`, '/docs') ?? null;
-    if (latestMdx === previousMdx) continue;
+  const changes: DocsChange[] = [];
+  for (const rel of new Set([...current.keys(), ...previous.keys()])) {
+    const currentMdx = current.get(rel) ?? null;
+    const previousMdx = previous.get(rel) ?? null;
+    if (currentMdx === previousMdx) continue;
     changes.push({
       relativePath: rel,
-      title: titleOf(latestMdx ?? previousMdx!, rel),
-      status: previousMdx === null ? 'added' : latestMdx === null ? 'removed' : 'updated',
-      latestUrl: latestMdx === null ? null : urlFor('/docs', rel),
-      previousUrl: previousMdx === null ? null : urlFor(`/docs/${previousVersion}`, rel),
+      title: titleOf(currentMdx ?? previousMdx!, rel),
+      status: previousMdx === null ? 'added' : currentMdx === null ? 'removed' : 'updated',
+      currentUrl: currentMdx === null ? null : urlFor(baseOf(version), rel),
+      previousUrl: previousMdx === null ? null : urlFor(baseOf(previousVersion), rel),
     });
   }
-  return { latestVersion: docsVersion(), previousVersion, changes };
+  return { version, previousVersion, changes };
 }
 
-let cached: LatestChanges | null | undefined;
+let cached: VersionChanges[] | undefined;
 
-export function getLatestChanges(): LatestChanges | null {
-  if (cached === undefined) cached = compute();
+export function getVersionChanges(): VersionChanges[] {
+  if (cached) return cached;
+  const versions = (JSON.parse(readFileSync(join(DOCS, 'meta.json'), 'utf8')).pages as string[]).filter((version) =>
+    existsSync(join(DOCS, version)),
+  );
+  cached = versions.slice(0, -1).map((version, i) => compare(version, versions[i + 1]));
   return cached;
 }
