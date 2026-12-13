@@ -107,3 +107,10 @@
 #nd-sidebar-mobile .min-h-0 {
   overflow: hidden;
 }
+
+/* Frosted search panel, matching the blurred page behind it. */
+[role='dialog'].max-w-screen-sm {
+  background-color: color-mix(in oklab, var(--color-fd-popover) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+}
