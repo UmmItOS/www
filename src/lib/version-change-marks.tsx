@@ -1,5 +1,5 @@
 import type { Folder, Item, Node, Root } from 'fumadocs-core/page-tree';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import type { ChangeStatus, VersionChanges } from '@/lib/version-changes';
 
 const STATUS = {
@@ -17,7 +17,7 @@ const worst = (a: Mark, b: Mark): Mark => (!a || (b && STATUS[b].rank > STATUS[a
 function withPill(name: ReactNode, status: ChangeStatus): ReactNode {
   const { label, pill, dot } = STATUS[status];
   return (
-    <span className="flex min-w-0 flex-1 items-center gap-2">
+    <span key="latest-change" className="flex min-w-0 flex-1 items-center gap-2">
       <span className="min-w-0 flex-1 truncate">{name}</span>
       <span
         data-latest-change={status}
@@ -33,12 +33,12 @@ function withPill(name: ReactNode, status: ChangeStatus): ReactNode {
 function withDot(name: ReactNode, status: ChangeStatus): ReactNode {
   const { label, dot } = STATUS[status];
   return (
-    <>
+    <Fragment key="latest-change-dot">
       {name}
       <span data-latest-change-dot={status} className={`hidden size-1.5 shrink-0 rounded-full in-[#nd-sidebar]:inline-block in-[#nd-sidebar-mobile]:inline-block ${dot}`}>
         <span className="sr-only">{label}</span>
       </span>
-    </>
+    </Fragment>
   );
 }
 
