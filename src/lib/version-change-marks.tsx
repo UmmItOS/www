@@ -17,7 +17,7 @@ const worst = (a: Mark, b: Mark): Mark => (!a || (b && STATUS[b].rank > STATUS[a
 function withPill(name: ReactNode, status: ChangeStatus): ReactNode {
   const { label, pill, dot } = STATUS[status];
   return (
-    <span key="latest-change" className="flex min-w-0 flex-1 items-center gap-2">
+    <span key="latest-change" className="flex min-w-0 flex-1 items-center gap-2 pr-1.5">
       <span className="min-w-0 flex-1 truncate">{name}</span>
       <span
         data-latest-change={status}
