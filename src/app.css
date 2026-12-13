@@ -82,3 +82,9 @@
   min-width: 0 !important;
   width: 100%;
 }
+
+/* The Base UI scroll root lacks the overflow clipping the Radix one had, so sidebar overflow grows the page and breaks sticky positioning. */
+#nd-sidebar .min-h-0,
+#nd-sidebar-mobile .min-h-0 {
+  overflow: hidden;
+}
