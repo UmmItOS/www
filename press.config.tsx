@@ -6,6 +6,8 @@ import { markVersionChanges } from './src/lib/version-change-marks';
 import type { HeadTag, Plugin } from '@fumapress/core';
 
 const FONT_LINKS: HeadTag[] = [
+  { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' } },
+  { tag: 'link', attrs: { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' } },
   { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
   {
     tag: 'link',
@@ -130,6 +132,8 @@ export default app.config({
     const canonical = this.absoluteUrl(targetUrl);
     const image = this.absoluteUrl(ogImageFor(page as unknown as Parameters<typeof ogImageFor>[0]));
     return [
+      { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' } },
+      { tag: 'link', attrs: { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' } },
       { tag: 'title', children: shared },
       { tag: 'meta', attrs: { property: 'og:title', content: shared } },
       { tag: 'meta', attrs: { name: 'twitter:title', content: shared } },
