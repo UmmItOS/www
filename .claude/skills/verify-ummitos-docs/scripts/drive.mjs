@@ -15,6 +15,7 @@
 //   press|<key>                    keypress on the page: "/" "Escape" "Enter" or one character
 //   type|<text>                    type into the focused element
 //   sleep|<ms>
+//   viewport|<width>|<height>      resize the page (the window starts at 1500x1000)
 //   count|<css>                    print the number of matches
 //   text|<css>                     print the text of the first match
 //   assert-count|<css>|<op>|<n>    op is one of == >= <= > <
@@ -155,6 +156,7 @@ async function run(step) {
     }
     case 'press': await press(a); await sleep(300); return `pressed ${a}`;
     case 'type': await send('Input.insertText', { text: a }); await sleep(600); return `typed "${a}"`;
+    case 'viewport': await send('Emulation.setDeviceMetricsOverride', { width: Number(a), height: Number(b), deviceScaleFactor: 1, mobile: false }); await sleep(300); return `viewport ${a}x${b}`;
     case 'sleep': await sleep(Number(a)); return `slept ${a}ms`;
     case 'count': return String(await evaluate(`document.querySelectorAll(${q(a)}).length`));
     case 'text': return JSON.stringify(await evaluate(`(document.querySelector(${q(a)})?.textContent ?? '').trim().slice(0, 200)`));

@@ -7,6 +7,7 @@ The homepage introduces UmmItOS: a hero with the current release version and "Si
 - `home-hero` shows the headline "Built for power users" and the "Since 2023" badge.
 - `home-version` shows the latest GitHub release in the hero badge.
 - `home-built` shows a "Last built" timestamp at the top right.
+- `home-align` keeps the header search button on the right edge of the page content, including on windows wider than the 1400px column.
 - `home-install` shows the one-command install using the `HEAD/setup.sh` URL.
 - `home-video` shows a poster with a play button, and loads the YouTube player only after a click.
 - `home-docs-cta` opens the docs from the `Read Documentation` button.
@@ -28,6 +29,7 @@ Preconditions:
 - **Read the hero.** Run `assert-text|h1|Built for power users` and `assert-text|main|Since 2023`. The headline and the badge are present.
 - **Read the version.** Run `"assert-text|span.text-green-400|$latest"`. The badge shows the same tag as the independent `gh api` read.
 - **Read the build time.** Run `assert-text|main > div:first-child|Last built`. The top-right line is present.
+- **Check the alignment.** Run `viewport|2560|900`, then `assert-js|(()=>{const e=document.querySelector('main > div'),x=e.getBoundingClientRect().right-parseFloat(getComputedStyle(e).paddingRight),b=[...document.querySelectorAll('button[data-search-full]')].find(n=>n.getClientRects().length);return Math.abs(b.getBoundingClientRect().right-x)<1})()`. The search button ends where the content ends.
 - **Read the install command.** Run `assert-text|main|UmmItOS/HEAD/setup.sh`. The one-command install uses the `HEAD` URL.
 - **Check the video before play.** Run `assert-count|button[aria-label^="Play"]|==|1` and `assert-count|iframe[src^="https://www.youtube.com/embed/"]|==|0`. A play button is shown and no player is loaded yet.
 - **Play the video.** Run `click|button[aria-label^="Play"]`, `waitfor|iframe[src^="https://www.youtube.com/embed/"]|5000`, then `shot|video-loaded`. The player iframe replaces the poster.

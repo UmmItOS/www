@@ -66,6 +66,7 @@ Pick the lightest tool that proves the behavior:
 | `assert-text\|css\|substring` | first match's text contains it |
 | `assert-url\|/docs/Packages` | path starts with it (waits up to 5 s) |
 | `assert-js\|expression` | page JavaScript must be truthy (may contain `\|`) |
+| `viewport\|width\|height` | resize the page (the window starts at 1500x1000) |
 | `count\|css`, `text\|css`, `sleep\|ms` | print a count / print text / wait |
 | `shot\|name`, `dom\|name` | save `<label>.<name>.png` / `.dom.html` |
 
