@@ -93,7 +93,7 @@ export function RepoCard({
 
         <span className="inline-flex items-center gap-1.5 rounded-full bg-fd-muted/50 px-2.5 py-1 font-medium text-fd-muted-foreground">
           <Icon icon="lucide:scale" className="size-3.5" aria-hidden />
-          GPL-3.0
+          AGPL-3.0
         </span>
       </div>
     </a>
