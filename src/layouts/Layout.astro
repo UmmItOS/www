@@ -71,8 +71,10 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : undefined;
         </a>
       </div>
     </header>
-    <div class="pointer-events-none fixed top-0 right-4 z-50 flex h-14 items-center">
-      <HomeSearch client:load />
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div class="mx-auto flex h-14 w-full max-w-(--fd-layout-width) items-center justify-end px-4">
+        <HomeSearch client:load />
+      </div>
     </div>
     <slot />
   </body>
